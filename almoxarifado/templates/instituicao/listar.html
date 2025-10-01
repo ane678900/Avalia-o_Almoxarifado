@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Instituições{% endblock %}
+
+{% block content %}
+<h2>Instituições</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Cidade</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for instituicao in instituicoes %}
+        <tr>
+            <td>{{ instituicao.nome }}</td>
+            <td>{{ instituicao.cidade }}</td>
+            <td>{{ instituicao.estado }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Nenhuma instituição cadastrada.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

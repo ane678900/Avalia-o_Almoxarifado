@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Funcionários{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row text-center main-footer" id="footer">
+      <div class="footer-title">{{ request.user.aluno.escola.nome }}</div>
+  </div>
+  <br>
+  <div class="row text-center">
+  
+    {% for funcionario in funcionarios %}
+    <div class="col-sm-6 col-md-5 col-lg-4 menucard"> 
+      <a href="#" class="menucardicones">
+        <div class="card menuprincipal">
+          <i class="fa fa-user fa-3x menuicone"></i>
+          <div class="card-body">
+            <h6 class="card-title">{{ funcionario.nome }}</h6>
+            <p class="card-text">{{ funcionario.cargo }}</p>
+          </div>
+        </div>
+      </a>   
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <p>Nenhum funcionário cadastrado.</p>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+{% endblock %}

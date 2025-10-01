@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Início - Almoxarifado{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row text-center mb-4">
+        <h2>Bem-vindo ao Almoxarifado</h2>
+        <p></p>
+    </div>
+
+    <div class="row text-center">
+        <!-- Card Instituições -->
+        <div class="col-sm-6 col-md-4 mb-4">
+            <a href="{% url 'listar_instituicoes' %}" class="menucardicones text-decoration-none">
+                <div class="card menuprincipal h-100">
+                    <i class="fa fa-university fa-3x menuicone mt-4"></i>
+                    <div class="card-body">
+                        <h6 class="card-title">Instituições</h6>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card Funcionários -->
+        <div class="col-sm-6 col-md-4 mb-4">
+            <a href="{% url 'listar_funcionarios' %}" class="menucardicones text-decoration-none">
+                <div class="card menuprincipal h-100">
+                    <i class="fa fa-users fa-3x menuicone mt-4"></i>
+                    <div class="card-body">
+                        <h6 class="card-title">Funcionários</h6>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
